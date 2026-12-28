@@ -18,7 +18,7 @@ model: claude-sonnet-5-6
 
 ## summary
 
-Of the four app repos, two are in (mk47app-console and mk47app-api), none is maybe and two are out (mk47app-web and mk47app-shopper). The links that carry the change are a call from the console to the API to record an offer, and the offer record the API keeps. None of the four repos holds product code, so neither in row has a use site to cite. Both rest on recorded answers (Q1 and Q2), given by someone acting and not by the owner.
+Of the four app repos, two are in (mk47app-console and mk47app-api), none is maybe and two are out (mk47app-web and mk47app-shopper). The links that carry the change are a call from the console to the API to record an offer, and the offer record the API keeps. None of the four repos holds product code, so neither in row has a use site to cite. Both rest on recorded answers (Q1 and Q2), first given by someone acting and then confirmed by the owner when the solution's decisions were resolved (Q1 and Q2 there).
 
 ## graph
 
@@ -58,8 +58,8 @@ These links are to be built. No line of code holds any of them today.
 - The four app repos hold no product code, so no verdict is shown by code.
 - mk47app-console has no product code: its in verdict rests on Q1 alone.
 - mk47app-api has no product code: its in verdict rests on Q2 alone.
-- Q1 and Q2 were answered by someone acting, not by the owner.
-- No source names mk47app-api as the home of offers. Q2 is a judgement from the PRD, the intake and the service catalogue.
+- Q1 and Q2 were first answered by someone acting. The owner then confirmed both when the solution's decisions were resolved (Q1: "A", in; Q2: "yes, A mk47app-api keeps the offers"); the impact questions log still shows the acting answers.
+- No source names mk47app-api as the home of offers. The acting answer to Q2 was a judgement from the PRD, the intake and the service catalogue, and the owner confirmed it.
 - No source says on what device the operator records offers, and no operator has been interviewed (ASM-16, an accepted risk).
 
 ## manifest
@@ -74,8 +74,8 @@ These links are to be built. No line of code holds any of them today.
     {"source": "code", "what": "the four app repos hold no product code", "effect": "no verdict is shown by code, and the in rows cite no use site"},
     {"source": "code", "what": "mk47app-console has no product code", "effect": "its in verdict comes from the answer to Q1, with no use site"},
     {"source": "code", "what": "mk47app-api has no product code", "effect": "its in verdict comes from the answer to Q2, with no use site"},
-    {"source": "questions", "what": "Q1 and Q2 were answered by someone acting, not by the owner", "effect": "the owner may change which repos are in"},
-    {"source": "questions", "what": "no source names mk47app-api as the home of offers", "effect": "Q2 is a judgement the owner may change"},
+    {"source": "questions", "what": "Q1 and Q2 were first answered by someone acting, and the impact questions log still shows those answers", "effect": "none on the verdicts: the owner confirmed both when the solution's decisions were resolved (Q1 and Q2 there)"},
+    {"source": "questions", "what": "no source names mk47app-api as the home of offers", "effect": "Q2 rests on a judgement, which the owner confirmed"},
     {"source": "assumption", "ref": "ASM-16", "what": "nobody has checked that the operator can record offers in a web console", "effect": "if false, a phone surface is needed and the out rows change"}
   ],
   "code_access": ["workspace"],
@@ -87,6 +87,7 @@ These links are to be built. No line of code holds any of them today.
     "../mk47app-meta/docs/intake/INIT-MK47APP-002.md",
     "../mk47app-console/constitution/nextjs-app-router-stack.mdc",
     "docs/impact/INIT-MK47APP-002-questions.md",
+    "docs/solution/INIT-MK47APP-002-decisions.md",
     ".claude/skills/map-impact/SKILL.md",
     ".claude/skills/map-impact/references/impact-schema.md",
     "prayog-skills/references/next-step.md",
@@ -104,7 +105,7 @@ These links are to be built. No line of code holds any of them today.
     {"repo": "mk47app-shopper", "verdict": "out", "why": "the operator does not record an offer there, and shoppers see nothing (REQ-10)", "searched": ["offer", "coupon", "redemption", "redeem", "shop"]}
   ],
   "assumptions": [
-    {"id": "ASM-16", "assumption": "the local operator can record offers in a web console where they work", "kind": "bet", "evidence": "assumed", "kills_shape": false, "confirm_by": {"who": "PM", "stage": "release"}, "status": "accepted-risk", "status_note": "Carried as an assumption by the acting answer to Q1; no operator has been interviewed", "if_false": "a phone surface is needed and mk47app-web or mk47app-shopper comes in", "shown_false_by": "the operator cannot record an offer in the console from where they meet the shop"}
+    {"id": "ASM-16", "assumption": "the local operator can record offers in a web console where they work", "kind": "bet", "evidence": "assumed", "kills_shape": false, "confirm_by": {"who": "PM", "stage": "release"}, "status": "accepted-risk", "status_note": "Carried as an assumption by the acting answer to Q1, which the owner confirmed; no operator has been interviewed", "if_false": "a phone surface is needed and mk47app-web or mk47app-shopper comes in", "shown_false_by": "the operator cannot record an offer in the console from where they meet the shop"}
   ],
   "catalog": {"mk47app-api": "ac976416765c", "mk47app-console": "7a4c5a2329b3", "mk47app-shopper": "e557ea8dba13", "mk47app-web": "f7b767a30e8f"},
   "handoff": {"stage": "map-impact", "outcome": "pass"}
