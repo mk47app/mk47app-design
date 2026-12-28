@@ -129,8 +129,8 @@ on-behalf-of: kmanoj845
 - raiser: tech-lead
 - blocks: true
 - kind: solution-design
-- answer: A. mk47app-console sends with each attempt the latest time it may be kept, and mk47app-api keeps nothing after it. An offer kept in time whose reply does not reach the operator's screen within 10 seconds stays recorded although the screen says it was not. REQ-05 and its message are to be settled again before real shops are used. The owner has not accepted this miss. (Chosen by the coordinator after the human was asked and replied that the coordinator should choose and not involve them.)
-- answered-by: acting
+- answer: "I accept the lost-reply miss of REQ-05 for this item." (The owner's message, verbatim and whole; the coordinator drafted the sentence and offered it, and the human sent it. It accepts that miss only. It does not choose among options A, B and C or accept anything else in them: the design in use, one call with a latest time to keep, stays the choice made by someone acting.)
+- answered-by: owner
 - round: 1
 - applies-to: 1
 - targets: SLD-02
