@@ -41,7 +41,7 @@ mk47app-console calls mk47app-api over contract CTR-01. mk47app-web and mk47app-
 | consumers | mk47app-console |
 | version | 1 (new interface) |
 | compatibility | extension; not breaking, as no consumer relies on anything yet |
-| rollout | mk47app-console and mk47app-api build at once against the signed contract CTR-01; mk47app-api merges first, then mk47app-console; nothing is switched or deployed, and the two are tried together with the test operator and the test shop (question log Q3; decision packet Q3) |
+| rollout | mk47app-console and mk47app-api build at once against the signed contract CTR-01; mk47app-api merges first, then mk47app-console; nothing is switched or deployed, and the two are tried together with the test operator and the test shop (question log Q3; decision packet Q3; the owner's later confirmation is in the callouts) |
 | traces to | no PRD contract row; the question is Q1. Requirements REQ-01 to REQ-11 |
 
 - Signing the test operator in, and the signed token that results, or a refusal.
@@ -139,7 +139,7 @@ Both can start at once against the signed contract CTR-01. mk47app-api merges fi
 
 - The signed PRD names no contract and says there is no new boundary. Contract CTR-01 is carried on the answer to Q1, recorded as the owner's from wording the coordinator drafted. The PRD still has to carry it, or the check or judge may refuse the trace.
 - Requirement REQ-05 is not met when an offer is kept in time and its reply does not reach the operator's screen (SLD-02). The owner has accepted this miss for this item (question log Q5), from wording the coordinator drafted. It is the accepted part of row D8 of the solution review.
-- The rollout and the lost-reply design were first answered by someone acting (question log Q3 and Q4). Decision packet Q3 and Q4 record the owner's answers to both. The review of the promoted solution could not confirm that the owner gave the words recorded at decision packet Q3 (rollout). The coordinator has since stated that "build both together, merge the API first" was the owner's own message, typed in the coordinator chat and relayed verbatim. That rests on the coordinator's word; the owner has sent no separate confirmation.
+- The rollout and the lost-reply design were first answered by someone acting (question log Q3 and Q4). Decision packet Q3 and Q4 record the owner's answers to both. The owner has since confirmed the rollout in a message typed in the coordinator chat and relayed by the coordinator, verbatim and in full: "This is my decision for the rollout: build both repos together, merge mk47app-api first, with no on/off switch and nothing deployed, then try the two together." It covers the merge order, no switch, nothing deployed and the trial of the two together that the rollout of contract CTR-01 states. Decision packet Q3 still records the shorter words, "build both together, merge the API first": the coordinator reports that `prayog ask amend` refused to add the message there (`bad-numbering`), so this paper carries it. This run did not see the chat itself; the runtime copied into it a message with the same words, marked as what the user said to the coordinator session. The solution review (round 5) was made before the message, so its statement that the rollout answer could not be confirmed does not take it into account.
 - Nobody has checked that mk47app-api's clock is not reset between a reply and the next attempt (ASM-18), or that the operator can record offers in a web console (ASM-16). Both are accepted risks. The owner has accepted the ASM-18 risk for this item only until release, to be settled again before real shops are used (decision packet Q5).
 - The service catalogue lists no interface for mk47app-api, so the interface name of contract CTR-01 is this paper's. The impact map, candidate 1 and its evaluation are not signed yet. No one is named to set up the test operator, and until that is done every attempt is refused.
 
@@ -160,7 +160,7 @@ Both can start at once against the signed contract CTR-01. mk47app-api merges fi
       "artifact": "impact",
       "repo": "mk47app/mk47app-design",
       "path": "docs/impact/INIT-MK47APP-002.md",
-      "commit": "3943b0cd8a5f9b92c3a38c349ea682a4058c8207",
+      "commit": "43b26ed6f47e2e34c4148cc11ee65a9d532be232",
       "status": "unsigned"
     },
     {
@@ -193,8 +193,8 @@ Both can start at once against the signed contract CTR-01. mk47app-api merges fi
     },
     {
       "source": "solution-decisions",
-      "what": "the review of the promoted solution could not confirm that the owner gave the words recorded at decision packet Q3 (rollout); the coordinator has since stated they were the owner's own message, relayed verbatim, and the owner has sent no separate confirmation",
-      "effect": "that the owner gave the rollout answer rests on the coordinator's word"
+      "what": "decision packet Q3 (rollout) records the shorter words 'build both together, merge the API first'; the owner has since confirmed the rollout, in a message relayed by the coordinator, verbatim and in full: 'This is my decision for the rollout: build both repos together, merge mk47app-api first, with no on/off switch and nothing deployed, then try the two together.' It is carried here and not in the packet; the solution review (round 5) was made before it",
+      "effect": "the rollout is the owner's decision; the record of the confirmation is this paper's, from the coordinator's relay"
     },
     {
       "source": "catalog",
