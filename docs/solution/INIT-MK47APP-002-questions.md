@@ -134,3 +134,26 @@ on-behalf-of: kmanoj845
 - round: 1
 - applies-to: 1
 - targets: SLD-02
+
+## Q6 — Does candidate 1 go on as the design? · round 1, 6 of 6
+
+- question: Does candidate 1, the only design left, go on as the solution of INIT-MK47APP-002, or does it go back to its author first?
+- scenario: The review passed candidate 1, with requirement REQ-05 (a failed attempt leaves nothing recorded) accepted by you for the lost reply only (Q5). The red team attacked its contract and all five decisions and found no better design, so there is nothing to compare it with. Only your answer lets it go on. Two things in it are not yours yet: the rollout (Q3) and the one-call design in decision SLD-02 (how one attempt is kept to one record and to 10 seconds) were chosen by someone acting. The design also assumes that mk47app-api's clock is not reset between a reply and the next attempt (assumption ASM-18); nobody has checked that.
+- example: Candidate 1 goes on as the solution of INIT-MK47APP-002. The lost-reply miss of requirement REQ-05 stays accepted for this item only, and the clock risk (ASM-18) is accepted until release.
+- recommendation: A — B adds work to remove a rare clock risk on test data that nobody is shown, and it still misses requirement REQ-05 when a reply is lost. B is the right choice if you do not want to rely on a clock at all.
+- rests-on: candidate 1 passed its review, with row D8 accepted and not passed [observed: docs/solution/INIT-MK47APP-002-review.md § recommendation]; the red team found no rival [observed: docs/solution/INIT-MK47APP-002/2.md § manifest]; holding the offer for a second call still misses requirement REQ-05 when the second reply is lost [observed: docs/solution/INIT-MK47APP-002/1.md § decisions]; the item holds test data only and shows no recorded offer [observed: mk47app-meta/docs/prd/INIT-MK47APP-002.md § constraints and requirement REQ-10]; mk47app-api's clock is not reset between a reply and the next attempt [assumed: ASM-18]
+- options:
+
+| option | text | pros | cons |
+|---|---|---|---|
+| **A** | Candidate 1 goes on as it stands: mk47app-api signs the operator in and keeps the offer, mk47app-console sends each attempt in one call with a latest time to keep. | It passed its review, needs one contract and two repos, and has the fewest parts to build in the 2 week budget. | A lost reply can leave a recorded offer the operator was told was not recorded, and if mk47app-api's clock is set back a request that arrives late can be kept after the operator was told it failed. |
+| **B** | Candidate 1 goes back to its author to replace the one call: mk47app-api holds the offer and keeps it only when mk47app-console sends a second call in time. | A late request or a lost first reply records nothing, with no reliance on a clock being right. | An extra call, a held state and its expiry to build and test in the 2 week budget, another review round, and a lost second reply still misses requirement REQ-05. |
+
+- raiser: tech-lead
+- blocks: true
+- kind: solution-choice
+- answer: A. Candidate 1 goes on as it stands: mk47app-api signs the operator in and keeps the offer, mk47app-console sends each attempt in one call with a latest time to keep. (The owner's whole reply was "A"; the words after it are option A's text, not the owner's.)
+- answered-by: owner
+- round: 1
+- applies-to: 1
+- targets: X5
