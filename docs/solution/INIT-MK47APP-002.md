@@ -18,7 +18,7 @@ model: claude-sonnet-5-6
 
 ## summary
 
-The local operator records an offer in mk47app-console, and mk47app-api signs the operator in, checks each attempt and keeps the offer. One new interface carries both sign-in and recording: contract CTR-01 (recording an offer). Both repos build at once against the signed contract, mk47app-api merges first, and nothing is switched on or deployed. No recorded offer and no record of who did what is shown to anyone (requirement REQ-10). mk47app-console limits how late an offer may be kept, on mk47app-api's clock, so a late request is not kept even when the two clocks differ. One case does not meet requirement REQ-05 (a failed attempt leaves nothing recorded): if an offer is kept in time but the reply does not reach the operator's screen, the offer stays recorded although the operator was told it was not. A repeat with nothing changed corrects the message; nothing removes the offer. The owner has accepted this miss for this item (Q5).
+The local operator records an offer in mk47app-console, and mk47app-api signs the operator in, checks each attempt and keeps the offer. One new interface carries both sign-in and recording: contract CTR-01 (recording an offer). Both repos build at once against the signed contract, mk47app-api merges first, and nothing is switched on or deployed. No recorded offer and no record of who did what is shown to anyone (requirement REQ-10). mk47app-console limits how late an offer may be kept, on mk47app-api's clock, so a late request is not kept even when the two clocks differ. Two cases do not meet requirement REQ-05 (a failed attempt leaves nothing recorded). First, if an offer is kept in time but the reply does not reach the operator's screen, the offer stays recorded although the operator was told it was not. A repeat with nothing changed corrects the message; nothing removes the offer. The owner has accepted this miss for this item (question log Q5). Second, if mk47app-api's clock is set back between the reply the time was taken from and the attempt, a request held up past its limit can be kept after the operator was told it failed (ASM-18). The owner has accepted this risk for this item only until release (decision packet Q5). The owner's reason for this design, in their words: "I chose candidate 1 because it passed review and is the simplest to build within the 2 weeks." (decision packet Q6).
 
 ## context
 
@@ -41,7 +41,7 @@ mk47app-console calls mk47app-api over contract CTR-01. mk47app-web and mk47app-
 | consumers | mk47app-console |
 | version | 1 (new interface) |
 | compatibility | extension; not breaking, as no consumer relies on anything yet |
-| rollout | mk47app-console and mk47app-api build at once against the signed contract CTR-01; mk47app-api merges first, then mk47app-console; nothing is switched or deployed, and the two are tried together with the test operator and the test shop (Q3) |
+| rollout | mk47app-console and mk47app-api build at once against the signed contract CTR-01; mk47app-api merges first, then mk47app-console; nothing is switched or deployed, and the two are tried together with the test operator and the test shop (question log Q3; decision packet Q3) |
 | traces to | no PRD contract row; the question is Q1. Requirements REQ-01 to REQ-11 |
 
 - Signing the test operator in, and the signed token that results, or a refusal.
@@ -79,9 +79,9 @@ It has no operation that reads an offer back, and no outcome carries an offer's 
 | reword requirement REQ-05 so that no reply is told as "not confirmed" | the operator is never told something untrue | reopens the signed PRD and its gate |
 | as the first, and mk47app-console then tells mk47app-api to drop an attempt it reported as failed | removes the kept offer whenever the two can still reach each other | the offer is recorded until then, and stays if the drop does not arrive, so requirement REQ-05 is still missed; it adds a way to remove a recorded offer, and the signed PRD puts withdrawing out of scope; a repeat after a failure would have to be a new attempt, against Q4; mk47app-api would have to remember failed attempts, which the PRD says are not kept |
 
-- Chosen: one call, one identity per attempt, and a latest time to keep. Someone acting made this choice; the owner's answer to Q5 accepts the miss below and does not choose among the options.
+- Chosen: one call, one identity per attempt, and a latest time to keep. The owner chose it (decision packet Q4; their whole reply was "A").
 - Consequences: mk47app-console sets the latest time at 8 seconds after the operator asks on the screen, not after its server receives the request. This leaves 2 seconds for the reply. It reports failure when no reply has arrived at 10 seconds. mk47app-api keeps nothing after the latest time, however late the request arrives. mk47app-console creates the identity of an attempt. A repeat with unchanged parts and confirmation is the same attempt, recorded once, and is answered as recorded if it was kept. A change to any part, a new confirmation, or another record after a recorded outcome makes a new attempt.
-- The miss: An offer kept in time whose reply does not reach the operator's screen stays recorded, and if the operator then changes a part and records again, both offers stay. Requirement REQ-05 is not met in that case. In my judgement no design removes it while the screen and the store can lose contact, because whichever message is sent last can be lost. The owner has accepted this miss for this item, in these words: "I accept the lost-reply miss of REQ-05 for this item." (Q5; the coordinator drafted the sentence). The acceptance covers that miss only, not the late request on a reset clock (ASM-18). Requirement REQ-05 and its message are to be settled again before real shops are used; this condition is the design's, set by someone acting.
+- The miss: An offer kept in time whose reply does not reach the operator's screen stays recorded, and if the operator then changes a part and records again, both offers stay. Requirement REQ-05 is not met in that case. In my judgement no design removes it while the screen and the store can lose contact, because whichever message is sent last can be lost. The owner has accepted this miss for this item, in these words: "I accept the lost-reply miss of REQ-05 for this item." (question log Q5; the coordinator drafted the sentence). That acceptance covers that miss only. The late request on a reset clock (ASM-18) is accepted separately, in the owner's words: "I accept the clock risk for this item only until release, to be settled again before real shops are used." (decision packet Q5; the coordinator drafted the sentence). Requirement REQ-05 and its message are to be settled again before real shops are used; this condition is the design's, set by someone acting.
 
 ### SLD-03 — Which repo decides that an attempt is refused?
 
@@ -138,9 +138,9 @@ Both can start at once against the signed contract CTR-01. mk47app-api merges fi
 ## callouts
 
 - The signed PRD names no contract and says there is no new boundary. Contract CTR-01 is carried on the answer to Q1, recorded as the owner's from wording the coordinator drafted. The PRD still has to carry it, or the check or judge may refuse the trace.
-- Requirement REQ-05 is not met when an offer is kept in time and its reply does not reach the operator's screen (SLD-02). The owner has accepted this miss for this item (Q5), from wording the coordinator drafted, and nothing else with it. It is the accepted part of row D8 of the solution review.
-- Q3 (rollout) and Q4 (the lost reply and the latest time to keep) were answered by someone acting, not by the owner. The choice of design in SLD-02 is also an acting one.
-- Nobody has checked that mk47app-api's clock is not reset between a reply and the next attempt (ASM-18), or that the operator can record offers in a web console (ASM-16). Both are accepted risks.
+- Requirement REQ-05 is not met when an offer is kept in time and its reply does not reach the operator's screen (SLD-02). The owner has accepted this miss for this item (question log Q5), from wording the coordinator drafted. It is the accepted part of row D8 of the solution review.
+- The rollout and the lost-reply design were first answered by someone acting (question log Q3 and Q4). Decision packet Q3 and Q4 record the owner's answers to both. The review of the promoted solution could not confirm that the owner gave the words recorded at decision packet Q3 (rollout). The coordinator has since stated that "build both together, merge the API first" was the owner's own message, typed in the coordinator chat and relayed verbatim. That rests on the coordinator's word; the owner has sent no separate confirmation.
+- Nobody has checked that mk47app-api's clock is not reset between a reply and the next attempt (ASM-18), or that the operator can record offers in a web console (ASM-16). Both are accepted risks. The owner has accepted the ASM-18 risk for this item only until release, to be settled again before real shops are used (decision packet Q5).
 - The service catalogue lists no interface for mk47app-api, so the interface name of contract CTR-01 is this paper's. The impact map, candidate 1 and its evaluation are not signed yet. No one is named to set up the test operator, and until that is done every attempt is refused.
 
 ## manifest
@@ -187,14 +187,14 @@ Both can start at once against the signed contract CTR-01. mk47app-api merges fi
     {
       "source": "review-solution",
       "ref": "D8",
-      "what": "requirement REQ-05 is not met when an offer is kept in time and the reply does not reach the operator's screen; the owner has accepted this miss for this item only (Q5)",
+      "what": "requirement REQ-05 is not met when an offer is kept in time and the reply does not reach the operator's screen; the owner has accepted this miss for this item only (question log Q5)",
       "effect": "the operator is told an offer was not recorded when it was, and the offer stays recorded; settle before real shops are used",
       "accepted_by": "owner"
     },
     {
-      "source": "questions",
-      "what": "Q3 and Q4, and the choice of design in SLD-02, were answered by someone acting, not by the owner",
-      "effect": "the owner may change the rollout and the lost-reply design"
+      "source": "solution-decisions",
+      "what": "the review of the promoted solution could not confirm that the owner gave the words recorded at decision packet Q3 (rollout); the coordinator has since stated they were the owner's own message, relayed verbatim, and the owner has sent no separate confirmation",
+      "effect": "that the owner gave the rollout answer rests on the coordinator's word"
     },
     {
       "source": "catalog",
@@ -220,8 +220,9 @@ Both can start at once against the signed contract CTR-01. mk47app-api merges fi
     {
       "source": "assumption",
       "ref": "ASM-18",
-      "what": "nobody has checked that mk47app-api's clock is not reset between a reply and the next attempt",
-      "effect": "if false, an offer can be refused in time or kept after the operator was told it failed"
+      "what": "nobody has checked that mk47app-api's clock is not reset between a reply and the next attempt; the owner has accepted this risk for this item only until release (decision packet Q5)",
+      "effect": "if false, an offer can be refused in time or kept after the operator was told it failed; settle again before real shops are used",
+      "accepted_by": "owner"
     },
     {
       "source": "solution-candidate",
@@ -232,6 +233,11 @@ Both can start at once against the signed contract CTR-01. mk47app-api merges fi
       "source": "solution-evaluation",
       "what": "the evaluation is not signed yet",
       "effect": "this solution holds for the commit read only"
+    },
+    {
+      "source": "author",
+      "what": "this run had the bot team's rules file, CLAUDE.md in the folder above the repos, in context as its instructions; it is outside the read scope and so is not in the read list",
+      "effect": "no content of this paper rests on it"
     }
   ],
   "read": [
@@ -257,7 +263,9 @@ Both can start at once against the signed contract CTR-01. mk47app-api merges fi
     "docs/solution/INIT-MK47APP-002/1.md",
     "docs/solution/INIT-MK47APP-002/evaluation.md",
     "prayog-skills/references/decision-packet.md",
-    "prayog-skills/delivery-contract.yaml"
+    "prayog-skills/delivery-contract.yaml",
+    "docs/solution/INIT-MK47APP-002-decisions.md",
+    "docs/solution/INIT-MK47APP-002.md"
   ],
   "code_access": [
     "workspace"
@@ -343,7 +351,7 @@ Both can start at once against the signed contract CTR-01. mk47app-api merges fi
         }
       ],
       "chosen": "one call with a latest time to keep",
-      "consequences": "the console creates the attempt identity and sets the latest time 8 seconds after the operator asks; the api keeps nothing after it; unchanged repeats are one attempt; REQ-05 is not met when the reply to a kept offer is lost, which the owner has accepted for this item only; the choice of design is an acting one",
+      "consequences": "the console creates the attempt identity and sets the latest time 8 seconds after the operator asks; the api keeps nothing after it; unchanged repeats are one attempt; REQ-05 is not met when the reply to a kept offer is lost, which the owner has accepted for this item only; the owner chose this design (decision packet Q4); a request kept late because the api's clock was set back also misses REQ-05, which the owner has accepted for this item only until release (decision packet Q5)",
       "q": "Q5"
     },
     {
@@ -470,22 +478,33 @@ Both can start at once against the signed contract CTR-01. mk47app-api merges fi
         "stage": "release"
       },
       "status": "accepted-risk",
-      "status_note": "A reset in that interval is taken to be rare; nobody has checked it",
+      "status_note": "Accepted by the owner for this item only until release (decision packet Q5); a reset in that interval is taken to be rare; nobody has checked it",
       "if_false": "the time limit is measured another way, such as holding the offer until a second call",
       "shown_false_by": "an offer is kept after the console reported failure for lateness, or an attempt sent in time is refused as late"
     }
   ],
   "handoff": {
     "stage": "write-solution",
-    "outcome": "promoted"
+    "outcome": "folded",
+    "forge": {
+      "title": "solution: INIT-MK47APP-002",
+      "body-from": "docs/solution/INIT-MK47APP-002.md",
+      "comment-from": "docs/solution/INIT-MK47APP-002-review.md",
+      "includable": [
+        "docs/impact/",
+        "docs/solution/"
+      ]
+    }
   },
   "folded": [
-    "Q4"
+    "Q4",
+    "Q5",
+    "Q6"
   ],
   "promote": {
     "q": "Q6",
     "chosen_n": 1,
-    "why": "A"
+    "why": "I chose candidate 1 because it passed review and is the simplest to build within the 2 weeks."
   },
   "review": {
     "cycle": 2,
