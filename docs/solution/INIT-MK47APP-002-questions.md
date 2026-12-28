@@ -110,3 +110,27 @@ on-behalf-of: kmanoj845
 - round: 1
 - applies-to: 1
 - targets: PDC-24
+
+## Q5 — Do you accept that one lost reply can leave a recorded offer? · round 1, 5 of 5
+
+- question: Do you, as the owner, accept that in one case an offer stays recorded although the operator was told it was not, for this item only?
+- scenario: mk47app-api keeps the offer and its reply is lost on the way back to the operator's screen. After 10 seconds the screen must give an outcome, and it says "not recorded". Requirement REQ-05 (a failed attempt leaves nothing recorded, then or later) is then not met. In my judgement no design removes this completely while the screen and the store can lose contact: whichever message is sent last can be lost. Another step between the two services only makes the case rarer. The review of candidate 1 does not take the earlier answer, given by someone acting, as your acceptance.
+- example: For this item I accept that when mk47app-api has kept an offer and the reply does not reach the operator's screen within 10 seconds, the screen says it was not recorded although it was. mk47app-api keeps nothing after the latest time mk47app-console sends with the attempt. REQ-05 and its message are settled again before real shops are used.
+- recommendation: A — The item holds test data only and shows no recorded offer, so the miss harms no one now, and B costs more without removing it. C is the right choice if you will not sign a design that can ever tell the operator something untrue.
+- rests-on: REQ-05 says nothing is recorded then or later [observed: mk47app-meta/docs/prd/INIT-MK47APP-002.md § requirements]; mk47app-console calls mk47app-api, which keeps the offer [observed: docs/impact/INIT-MK47APP-002.md § graph]; the item holds test data only and shows no recorded offer [observed: mk47app-meta/docs/prd/INIT-MK47APP-002.md § constraints and requirement REQ-10]; an acting answer is not the owner's acceptance [observed: docs/solution/INIT-MK47APP-002-review.md § recommendation]
+- options:
+
+| option | text | pros | cons |
+|---|---|---|---|
+| **A** | Accept the miss for this item. One call records the offer; mk47app-console sends the latest time it may be kept, and mk47app-api keeps nothing after it. REQ-05 and the lost-reply message are settled again before real shops are used. | The simplest build; a request that arrives late is no longer kept; the signed PRD stays as it is. | A lost reply with no retry leaves a recorded test offer the operator was told was not recorded; the time limit relies on the two services' clocks agreeing. |
+| **B** | Accept a smaller miss. mk47app-api first holds the offer, and keeps it only when mk47app-console sends a second call in time; an unconfirmed offer is dropped. | A lost first reply or a late request records nothing, with no reliance on clocks agreeing. | An extra call, a held state and its expiry to build and test in the 2 week budget; losing the second reply still misses REQ-05. |
+| **C** | Do not accept it. The PRD (product requirements document) is reworded so that with no reply the operator is told the offer is "not confirmed", and the PRD goes through its gate again. | The operator is never told something false, and the requirement matches what can be built. | Reopens the signed PRD, with no written procedure found for changing it in place, and delays the design. |
+
+- raiser: tech-lead
+- blocks: true
+- kind: solution-design
+- answer: A. mk47app-console sends with each attempt the latest time it may be kept, and mk47app-api keeps nothing after it. An offer kept in time whose reply does not reach the operator's screen within 10 seconds stays recorded although the screen says it was not. REQ-05 and its message are to be settled again before real shops are used. The owner has not accepted this miss. (Chosen by the coordinator after the human was asked and replied that the coordinator should choose and not involve them.)
+- answered-by: acting
+- round: 1
+- applies-to: 1
+- targets: SLD-02
