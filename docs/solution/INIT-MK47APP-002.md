@@ -10,7 +10,7 @@ act: author
 actor: claude-code
 actor-type: agent
 on-behalf-of: kmanoj845
-contributors: none
+contributors: claude-code
 model: claude-sonnet-5-6
 ---
 
@@ -486,6 +486,23 @@ Both can start at once against the signed contract CTR-01. mk47app-api merges fi
     "q": "Q6",
     "chosen_n": 1,
     "why": "A"
+  },
+  "review": {
+    "cycle": 2,
+    "status": "resolved",
+    "entries": [
+      {
+        "q": "Q5",
+        "from": "review unowned-con Q6-A",
+        "answer": "\"I accept the clock risk for this item only until release, to be settled again before real shops are used.\" (The owner's words, verbatim, from one message that answered Q5 and Q6; the coordinator drafted the suggested text and the owner sent it.)"
+      },
+      {
+        "q": "Q6",
+        "from": "review reason-not-given Q6",
+        "answer": "\"I chose candidate 1 because it passed review and is the simplest to build within the 2 weeks.\" (The owner's words, verbatim, from the same message as the Q5 answer; the coordinator drafted the suggested text and showed this entry as a one-line description, not the full body.)"
+      }
+    ],
+    "comments": []
   }
 }
 ```
